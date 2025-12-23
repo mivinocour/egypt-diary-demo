@@ -30,6 +30,12 @@ export function getPosts(): Post[] {
   return posts;
 }
 
+export function getPostSlugs(): { slug: string }[] {
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
+
 export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
