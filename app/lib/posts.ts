@@ -30,6 +30,8 @@ export function getPosts(): Post[] {
   return posts;
 }
 
+const postsMap = new Map(posts.map((post) => [post.slug, post]));
+
 export function getPostBySlug(slug: string): Post | undefined {
-  return posts.find((post) => post.slug === slug);
+  return postsMap.get(slug);
 }
