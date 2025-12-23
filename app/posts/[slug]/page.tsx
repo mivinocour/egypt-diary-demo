@@ -1,12 +1,9 @@
-import { getPostBySlug, getPosts } from '@/app/lib/posts';
+import { getPostBySlug, getPostSlugs } from '@/app/lib/posts';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
-  const posts = getPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return getPostSlugs();
 }
 
 type Props = {
