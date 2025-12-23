@@ -6,6 +6,8 @@ export type Post = {
   content: string;
 };
 
+export type PostSummary = Omit<Post, 'content'>;
+
 export const posts: Post[] = [
   {
     slug: 'arrival-in-cairo',
@@ -28,6 +30,10 @@ export const posts: Post[] = [
 
 export function getPosts(): Post[] {
   return posts;
+}
+
+export function getPostSummaries(): PostSummary[] {
+  return posts.map(({ content, ...summary }) => summary);
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

@@ -1,9 +1,9 @@
-import { getPostBySlug, getPosts } from '@/app/lib/posts';
+import { getPostBySlug, getPostSummaries } from '@/app/lib/posts';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
-  const posts = getPosts();
+  const posts = getPostSummaries();
   return posts.map((post) => ({
     slug: post.slug,
   }));

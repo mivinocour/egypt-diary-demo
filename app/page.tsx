@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { getPosts } from './lib/posts';
+import { getPostSummaries } from './lib/posts';
 
 export default function Home() {
-  const posts = getPosts();
+  const posts = getPostSummaries();
 
   return (
     <div className="min-h-screen font-sans">
