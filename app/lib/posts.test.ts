@@ -1,0 +1,23 @@
+import { describe, it, expect } from 'vitest';
+import { getPosts, getPostBySlug } from './posts';
+
+describe('posts lib', () => {
+  it('getPosts returns all posts', () => {
+    const posts = getPosts();
+    expect(posts.length).toBeGreaterThan(0);
+    expect(posts[0]).toHaveProperty('slug');
+    expect(posts[0]).toHaveProperty('title');
+  });
+
+  it('getPostBySlug returns the correct post', () => {
+    const posts = getPosts();
+    const firstPost = posts[0];
+    const post = getPostBySlug(firstPost.slug);
+    expect(post).toEqual(firstPost);
+  });
+
+  it('getPostBySlug returns undefined for invalid slug', () => {
+    const post = getPostBySlug('non-existent-slug');
+    expect(post).toBeUndefined();
+  });
+});
